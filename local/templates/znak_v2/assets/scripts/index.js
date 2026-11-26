@@ -415,26 +415,41 @@ document.addEventListener('DOMContentLoaded', (event) => {
             if (modalSystem.isOpen("raspil-ldsp")) {
                 modalSystem.close("raspil-ldsp");
             }
-            modal.style.display = 'flex';
             modal.classList.toggle('active');
         }
     }
 
 
     function initRaspilovka() {
-        const modal = document.querySelector("#raspilovka-contact-us");
-        if (!modal) return;
+    const modal = document.querySelector("#raspilovka-contact-us");
+    if (!modal) return;
 
-        closeRaspilovka(modal);
+    closeRaspilovka(modal);
 
-        document.addEventListener('click', toggleRaspilovka);
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                const m = document.querySelector("#raspilovka-contact-us");
-                if (m) closeRaspilovka(m);
-            }
-        });
-    }
+    document.addEventListener('click', toggleRaspilovka);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const m = document.querySelector("#raspilovka-contact-us");
+            if (m) closeRaspilovka(m);
+        }
+    });
+
+
+    let wasMobile = window.innerWidth < 1024;
+    let resizeTimer;
+
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            const isMobile = window.innerWidth < 1024;
+            if (isMobile === wasMobile) return;  
+            wasMobile = isMobile;
+
+            const m = document.querySelector("#raspilovka-contact-us");
+            if (m) closeRaspilovka(m);          
+        }, 50);
+    });
+}
 
 
     document.querySelectorAll(".btn-filter").forEach((button) => {
