@@ -51,6 +51,21 @@ $this->setFrameMode(true);
                 </a>
                 <!--Advice card end -->
             <? endforeach; ?>
+
+            <div class="swiper-slide advice-slider-more">
+                <a href="/recommends/" class="advice-more-btn">
+                    <span class="advice-more-btn-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                            <path d="M13 6l6 6-6 6"></path>
+                        </svg>
+                    </span>
+                    <span class="advice-more-btn-text">Смотреть больше советов</span>
+                </a>
+            </div>
+
         </div>
     </div>
 </div>
