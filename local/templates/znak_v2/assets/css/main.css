@@ -1606,11 +1606,11 @@
     min-height: 300px;
     padding: 20px;
     color: #ffffff; 
-    background: rgba(0, 0, 0, 0.25); 
+    background: rgba(0, 0, 0, 0.15); 
 }
 
 .raspilovka-hero-title {
-    font-size: 18px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.3;
     margin: 0 0 12px 0;
@@ -1620,7 +1620,7 @@
 }
 
 .raspilovka-hero-description {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.6;
     color: #ffffff;
@@ -1788,11 +1788,12 @@
         bottom: 64px;
         filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.3));
         min-height:auto;
-        width: 50% ;
+        width: 100% ;
         padding: 32px 90px 32px 32px;
         background: none;
         z-index: 3;
     }
+
     .raspilovka-hero-content [data-entity="btn-raspilovka"]{
         --btn-padding-block: 12px;
         --btn-padding-inline: 24px;
@@ -1895,6 +1896,10 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
     }
+
+    .raspilovka-hero-text-block {
+        width: 50% ;
+    }
 }
 
 .raspilovka-contact-us {
@@ -1904,13 +1909,8 @@
     flex-direction: column;
     border-radius: 16px;
     color: var(--text-secondary-color);
-    min-width: 290px;
     
-    position: absolute;
-    bottom: 0;
-    right: 25%;
-    z-index: 4;
-    transform: translate(50%, -25%);
+    transform: translate(50%, -50%);
     
     opacity: 0;
     visibility: hidden;
@@ -1919,20 +1919,12 @@
     transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
 }
 
-.raspilovka-contact-us.open {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    z-index: 102;
-    transform: translate(-50%, -50%) scale(1);
-    
-    opacity: 101;
-    visibility: visible;
-    pointer-events: auto;
-    bottom: auto;
-}
-
 .raspilovka-contact-us.active {
+    position: absolute;
+    bottom: 0;
+    right: 25%;
+    z-index: 4;
+
     display: flex;             
     opacity: 1;
     visibility: visible;
@@ -1940,12 +1932,22 @@
     transform: translate(50%, -25%) scale(1);
 }
 
-.raspilovka-contact-us.active .modal-close{
-    display: none;
+.raspilovka-contact-us.open {
+    position: fixed;
+    top: 50%;
+    right: 50%;
+      
+    overflow-y: auto;
+    z-index: 102;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    display: flex;  
 }
 
-.raspilovka-contact-us:not(.active):not(.open) {
-    transform: translate(50%, -25%) scale(0.95);
+
+.raspilovka-contact-us.active .modal-close{
+    display: none;
 }
 
 .raspilovka-contact-us .contact-us-phone{
