@@ -74,6 +74,7 @@
         });
 
         initSlider('#advice-slider', {
+            mousewheel: true,
             slidesPerView: 1.05,
             spaceBetween: 12,
             slidesOffsetAfter: 16,
