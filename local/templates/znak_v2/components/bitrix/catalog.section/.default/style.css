@@ -1,0 +1,96 @@
+.catalog-products-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(128px, 1fr));
+    gap: 18px 12px;
+}
+
+.catalog-pagination-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding-block-start: var(--spacing-xl);
+    margin-block-start: var(--spacing-lg);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.btn-load-more:active {
+    transform: scale(0.95);
+    box-shadow: none;
+}
+
+.pagination-divider {
+    color: var(--text-secondary-color, #999);
+    font-size: var(--font-size-sm);
+    text-transform: lowercase;
+    position: relative;
+}
+
+.pagination-divider::before,
+.pagination-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 1px;
+    background: var(--border-color, #ddd);
+}
+
+.pagination-divider::before {
+    right: calc(100% + var(--spacing-md));
+}
+
+.pagination-divider::after {
+    left: calc(100% + var(--spacing-md));
+}
+
+@media (min-width: 626px) {
+    .catalog-products-list {
+        grid-template-columns: repeat(3, minmax(128px, 1fr));
+        gap: 20px 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .catalog-products-list {
+        grid-template-columns: repeat(4, minmax(128px, 1fr));
+        gap: 32px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalog-pagination-wrapper {
+        gap: var(--spacing-md);
+        padding-block-start: var(--spacing-lg);
+    }
+
+    .btn-load-more {
+        width: 100%;
+        max-width: 400px;
+        padding: var(--spacing-sm) var(--spacing-lg);
+        font-size: var(--font-size-sm);
+    }
+
+    .pagination-divider {
+        font-size: var(--font-size-xs);
+    }
+
+    .pagination-divider::before,
+    .pagination-divider::after {
+        width: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagination-item a {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 6px;
+        font-size: 12px;
+    }
+
+    .pagination-divider::before,
+    .pagination-divider::after {
+        display: none;
+    }
+}
