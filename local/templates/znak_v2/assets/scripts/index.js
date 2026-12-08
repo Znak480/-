@@ -1,6 +1,9 @@
 import { modalSystem } from './modules/modal/modalSystem.js';
 import { showMore } from './modules/showMore.js';
 
+if (typeof Fancybox !== 'undefined') {
+    Fancybox.bind("[data-fancybox]");
+}
 
 window.modalSystem = modalSystem;
 // Класс отвечающий за контроль состояния элемента аккордина на странице
