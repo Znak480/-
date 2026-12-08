@@ -84,9 +84,10 @@ if ($isAjax) {
         }
         ?>
     </div>
+
     <? if (isset($arResult["NAV_RESULT"]) && is_object($arResult["NAV_RESULT"])): ?>
         <? if ($arResult["NAV_RESULT"]->nEndPage > 1 && 
-            $arResult["NAV_RESULT"]->NavPageNomer < $arResult["NAV_RESULT"]->nEndPage): ?>
+            $arResult["NAV_RESULT"]->NavPageNomer <= $arResult["NAV_RESULT"]->nEndPage): ?>
         <div class="catalog-pagination-wrapper" id="catalog-pagination-<?=$bxajaxid?>" <?= $isAjax ? 'data-ajax="Y"' : '' ?>>
         
                 <?
@@ -95,9 +96,8 @@ if ($isAjax) {
                 $pageSize = (int)$arResult["NAV_RESULT"]->NavPageSize;
                 $shownItems = $currentPage * $pageSize;
                 $remainingItems = $totalItems - $shownItems;
-                
-                if ($remainingItems < 0) $remainingItems = 0;
                 ?>
+                <? if ($remainingItems > 0): ?>
                     <button id="btn_<?=$bxajaxid?>" 
                         class="btn btn-primary btn-sm btn-load-more" 
                         data-ajax-id="<?=$bxajaxid?>" 
@@ -115,7 +115,7 @@ if ($isAjax) {
                     </button>
 
                     <span class="pagination-divider">или</span>
-
+                <? endif; ?>
             <? $APPLICATION->IncludeComponent(
                 "bitrix:system.pagenavigation",
                 "modern",
