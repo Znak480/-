@@ -1,0 +1,42 @@
+.section:not(.section ~ .section) {
+        padding: 10px 0 0 0;
+    }
+    .section:not(:has(~ .section))  {
+        padding: 0 0 20px 0;
+    }
+
+
+[data-page="stocks-list"] .swiper-container:has(#promo-banner){
+    margin-block-end: 0;
+    margin-block-start: 58px;
+}
+
+
+[data-page="stocks-list"] .swiper-container:has(#promo-banner) .znak-slider-btn{
+    top: 0;
+    bottom: auto;
+    transform: translateY(-56px);
+}
+
+[data-page="stocks-list"] .swiper-container:has(#promo-banner) .banner-pagination{
+    --swiper-pagination-top: 0;
+    --swiper-navigation-bottom : auto;
+   transform: translateY(-25px);
+}
+
+@media (min-width: 768px) {
+    .section:not(.section ~ .section) {
+        padding: 20px 0 40px 0;
+    }
+    .section:not(:has(~ .section))  {
+        padding: 20px 0 40px 0;
+    }
+
+    [data-page="stocks-list"] .swiper-container:has(#promo-banner){ margin-block-start: 0 }
+
+    [data-page="stocks-list"] .swiper-container:has(#promo-banner) .znak-slider-btn { top: 50% }
+
+    [data-page="stocks-list"] .swiper-container:has(#promo-banner) .znak-next-btn{ transform: translate(50%, -50%) }
+
+    [data-page="stocks-list"] .swiper-container:has(#promo-banner) .znak-prev-btn{ transform: translate(-50%, -50%) }
+}
