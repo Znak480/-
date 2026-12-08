@@ -1,13 +1,18 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+
+/**
+ * @global CMain $APPLICATION
+ */
+global $currentCity;
+global $APPLICATION;
+
+use Bitrix\Main\Page\Asset;
+
 $APPLICATION->SetPageProperty("title", "Торговый центр «Знак» – товары для ремонта и строительства");
 $APPLICATION->SetPageProperty("keywords", "торговый, центр, знак, товар, ремонт, строительство, отделочный, строительный, материал, инструмент");
 $APPLICATION->SetPageProperty("description", "Отделочные и строительные материалы, а также инструменты, текстиль, предметы интерьера, хозтовары, товары для дома – в торговом центре «Знак».");
 $APPLICATION->SetTitle("Знак");
-
-use Bitrix\Main\Page\Asset;
-
-global $currentCity;
 ?>
 
 <!--Main banner start-->
@@ -71,7 +76,11 @@ global $currentCity;
 				"SORT_ORDER1" => "DESC",
 				"SORT_ORDER2" => "ASC",
 				"STRICT_SECTION_CHECK" => "N",
-				"SLIDER_ID"=>"hero-banner"
+
+				"SLIDER_ID"=>"hero-banner",
+				"SLIDER_TYPE" => "adaptive",
+				"USE_FANCYBOX" => "N",
+				"PARENT_SECTION_CODE" => "" 
 			)
 		);?>
 	</div>
@@ -205,7 +214,16 @@ global $currentCity;
 <!--Promo section start-->
 <section class="section section-promo">
 	<div class="container">
-		<h2 class="section-title">Акции</h2>
+		<div class="section-title">
+			<h2 class="title-text">Акции</h2>
+			<a href="/stocks/" class="title-link">
+				<span>Все акции</span>
+				<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+					<path d="M0 0h24v24H0z" fill="none" />
+					<path fill="currentColor" d="M8.025 22L6.25 20.225L14.475 12L6.25 3.775L8.025 2l10 10z" />
+				</svg>
+			</a>
+		</div>
 	</div>
 	<div class="section-content">
 		<div class="container resizeble-container">
@@ -267,7 +285,11 @@ global $currentCity;
 					"SORT_ORDER1" => "DESC",
 					"SORT_ORDER2" => "ASC",
 					"STRICT_SECTION_CHECK" => "N",
-					"SLIDER_ID"=> "promo-banner"
+
+					"SLIDER_ID"=> "promo-banner",
+					"SLIDER_TYPE" => "adaptive",
+					"USE_FANCYBOX" => "N",
+					"PARENT_SECTION_CODE" => ""
 				)
 			);?>
 		</div>

@@ -13,6 +13,85 @@
     position: relative;
 }
 
+div.section-title{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    margin-bottom: var(--spacing-lg);
+    color: #333;
+}
+
+div.section-title > .title-text{
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin: 0;
+}
+
+div.section-title > .title-link{
+    display: flex;
+    align-items:center;
+    gap: 4px;
+}
+
+div.section-title > .title-link > span{
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    color: rgba(97, 96, 96, 1);
+    line-height: 1.5;
+}
+
+div.section-title > .title-link > svg{
+    width : 14px;
+    height: 14px;
+    fill: rgba(97, 96, 96, 1);
+}
+
+div.section-title > .title-link:hover > span {
+    color: #333;
+}
+
+div.section-title > .title-link:hover > svg {
+    fill: #333;
+    transform: translateX(2px);
+}
+
+div.section-title > .title-link:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+div.section-title > .title-link:focus-visible > span {
+    color: #333;
+}
+
+div.section-title > .title-link:focus-visible > svg {
+    fill: #333;
+}
+
+@media (hover: none) {
+    div.section-title > .title-link:hover > span {
+        color: rgba(97, 96, 96, 1);
+    }
+    div.section-title > .title-link:hover > svg {
+        fill: rgba(97, 96, 96, 1);
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    div.section-title > .title-link,
+    div.section-title > .title-link > span,
+    div.section-title > .title-link > svg {
+        transition: none;
+    }
+    div.section-title > .title-link:hover > svg {
+        transform: none;
+    }
+}
+
 /* ===== БАННЕР ===== */
 .banner-swiper {
     display: flex;
@@ -80,7 +159,7 @@
     z-index: 10;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     bottom: 0;
-    transform: translateY(60px);
+    transform: translateY(56px);
 }
 
 .znak-slider-btn svg {
@@ -134,6 +213,17 @@
         font-size: var(--font-size-2xl);
         margin-bottom: var(--spacing-xl);
     }
+
+    div.section-title > .title-link > span{ font-size: var(--font-size-md) }
+
+    div.section-title > .title-link > svg{
+        width : 16px;
+        height: 16px;
+    }
+
+    div.section-title{ margin-bottom: var(--spacing-xl) }
+
+    div.section-title > .title-text { font-size: var(--font-size-2xl) }
 }
 
 /* ===== GRID СЕКЦИЙ ===== */
@@ -674,8 +764,9 @@
 
 @media (min-width: 768px) {
     .banner-pagination {
+        --swiper-pagination-bottom: 0;
+        
         display: block;
-        bottom: 0 !important;
         transform: translateY(25px);
     }
 }
