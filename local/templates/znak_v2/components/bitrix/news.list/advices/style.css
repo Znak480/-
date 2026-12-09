@@ -1,0 +1,70 @@
+#advice-slider .swiper-wrapper {
+    align-items: stretch;
+}
+
+#advice-slider .swiper-slide {
+    height: auto;
+    display: flex;
+}
+
+#advice-slider .advice-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.advice-slider-more {
+    display: flex;
+    height: auto;
+}
+
+.advice-more-btn {
+    --current-color: currentColor;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px 16px;
+    border: 2px solid var(--current-color);
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--current-color);
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.advice-more-btn:hover {
+    --current-color: #323232;
+    opacity: 1;
+}
+
+.advice-more-btn-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--current-color);
+    flex-shrink: 0;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.advice-more-btn-circle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.advice-more-btn:hover .advice-more-btn-circle {
+    background-color: var(--current-color);
+}
+
+.advice-more-btn:hover .advice-more-btn-circle svg {
+    stroke: #fff;
+}

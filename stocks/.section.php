@@ -1,4 +1,4 @@
 <?
-$sSectionName = "Услуги";
+$sSectionName = "Акции";
 $arDirProperties = array();
 ?>

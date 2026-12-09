@@ -10,6 +10,7 @@ global $currentCity;
 	"bitrix:news", 
 	"stocks", 
 	array(
+		"CURRENT_CITY" => $currentCity,
 		"ADD_ELEMENT_CHAIN" => "N",
 		"ADD_SECTIONS_CHAIN" => "N",
 		"AJAX_MODE" => "N",
@@ -58,6 +59,7 @@ global $currentCity;
 			26 => "USER_NAME",
 			27 => "",
 		),
+		"FILTER_NAME" => "arrFilter",
 		"DETAIL_PAGER_SHOW_ALL" => "N",
 		"DETAIL_PAGER_TEMPLATE" => "",
 		"DETAIL_PAGER_TITLE" => "Страница",
@@ -100,7 +102,7 @@ global $currentCity;
 		"PAGER_TEMPLATE" => ".default",
 		"PAGER_TITLE" => "Новости",
 		"PREVIEW_TRUNCATE_LEN" => "",
-		"SEF_FOLDER" => "/stocks/",
+		"SEF_FOLDER" => "/catalog/",
 		"SEF_MODE" => "Y",
 		"SET_LAST_MODIFIED" => "N",
 		"SET_STATUS_404" => "N",
@@ -121,12 +123,9 @@ global $currentCity;
 		"USE_RSS" => "N",
 		"USE_SEARCH" => "N",
 		"USE_SHARE" => "N",
-		"COMPONENT_TEMPLATE" => "stocks",
 		"SEF_URL_TEMPLATES" => array(
-			"news" => "",
-			"section" => "",
-			"detail" => "#ELEMENT_CODE#/",
-		)
+			"element"=>"#SECTION_CODE_PATH#/#ELEMENT_CODE#/"
+		),
 	),
 	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

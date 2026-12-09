@@ -41,6 +41,39 @@
         initSlider('#hero-banner', bannerOptions);
         initSlider('#promo-banner', bannerOptions);
 
+        initSlider('#main-banner', {
+            mousewheel: {
+                forceToAxis: true, 
+                releaseOnEdges: true,
+            },
+            slidesPerView: 1.25,
+            spaceBetween: 12,
+            loop: true,
+            grabCursor: true,
+            
+            pagination: {
+                clickable: true,
+            },
+            breakpoints: {
+                425: {
+                    slidesPerView: 2,
+                    spaceBetween: 12,
+                },
+                640: {
+                    slidesPerView: 2.5,
+                    spaceBetween: 16,
+                },
+                768: {
+                    slidesPerView: 3,
+                    spaceBetween: 20,
+                },
+                1024: {
+                    slidesPerView: 4,
+                    spaceBetween: 24,
+                },
+            },
+        });
+
         initSlider('#services-slider2', {
             slidesPerView: 2,
             spaceBetween: 12,
@@ -74,6 +107,7 @@
         });
 
         initSlider('#advice-slider', {
+            mousewheel: true,
             slidesPerView: 1.05,
             spaceBetween: 12,
             slidesOffsetAfter: 16,

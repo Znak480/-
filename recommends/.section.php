@@ -1,0 +1,4 @@
+<?
+$sSectionName = "Советы";
+$arDirProperties = array();
+?>

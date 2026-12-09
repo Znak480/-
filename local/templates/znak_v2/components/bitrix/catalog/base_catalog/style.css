@@ -277,26 +277,6 @@
     }
 }
 
-.catalog-products-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(128px, 1fr));
-    gap: 18px 12px;
-}
-
-@media (min-width: 626px) {
-    .catalog-products-list {
-        grid-template-columns: repeat(3, minmax(128px, 1fr));
-        gap: 20px 16px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .catalog-products-list {
-        grid-template-columns: repeat(4, minmax(128px, 1fr));
-        gap: 32px 24px;
-    }
-}
-
 .catalog-products-wrapper {
     display: flex;
     flex-direction: column;
