@@ -74,7 +74,7 @@
             },
         });
 
-        initSlider('#services-slider2', {
+        initSlider('#services-slider', {
             slidesPerView: 2,
             spaceBetween: 12,
             navigation: false,

@@ -35,7 +35,7 @@ $sliderItems = $arResult["ITEMS"];
     <? if ($firstItem): ?>
         <?php renderServiceCard($firstItem, 'card-service--detail card-service--outside-slider', $this); ?>
     <? endIf; ?>
-    <div id="services-slider2" class="swiper">
+    <div id="services-slider" class="swiper">
         <div class="swiper-wrapper">
             <? if ($firstItem): ?>
                 <?php renderServiceCard($firstItem, 'swiper-slide card-service--detail card-service--inside-slider', $this); ?>
