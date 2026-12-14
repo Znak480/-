@@ -2696,3 +2696,194 @@ div.section-title>.title-link:focus-visible>svg {
 }
 
 /* === 404 PAGE STYLE END === */
+
+
+/* === OVERLOCK PAGE STYLE START === */
+.overlock-hero {
+    background-color: #F0F0F0;
+    margin-block-end: 24px;
+}
+
+[data-entity="overlock"] .advantages-list {
+    width: 100%;
+    margin-block-end: 24px;
+}
+
+
+
+[data-entity="overlock"] .section-prices-content .price-info {
+    width: 100%
+}
+
+@media(min-width :768px) {
+    [data-entity="overlock"] .advantages-text {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    [data-entity="overlock"] .price-row>.line {
+        height: 32px
+    }
+
+    [data-entity="overlock"] .price-row:not( :has(.price-subrow))>.line {
+        flex: auto
+    }
+
+    .overlock-hero,
+    [data-entity="overlock"] .advantages-list {
+        margin-block-end: 42px
+    }
+}
+
+@media(max-width:1024px) {
+    [data-entity="overlock"] .price-row>.line::before {
+        width: 2px;
+        height: 100%;
+    }
+
+    [data-entity="overlock"] .price-row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    [data-entity="overlock"] .price-row .row {
+        text-align: center;
+    }
+}
+
+@media (min-width: 1024px) {
+    [data-entity="overlock"] .advantages-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 24px 16px;
+    }
+
+    [data-entity="overlock"] .advantages-text {
+        max-width: 75%;
+    }
+}
+
+.overlock-hero {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f0f0f0;
+    width: 100%;
+    min-height: 320px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.overlock-hero .overlock-hero-content {
+    flex: 1;
+    padding: 60px 40px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.overlock-hero .overlock-hero-title {
+    font-size: 42px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #222;
+    margin: 0;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+}
+
+.overlock-hero .overlock-hero-description {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #666;
+    max-width: 400px;
+}
+
+.overlock-hero .overlock-hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-self: stretch;
+    min-width: 0;
+}
+
+.overlock-hero .overlock-hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-sizing: border-box;
+    padding: 32px 32px 32px 0;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    [data-entity="overlock"] .advantages-text {
+        max-width: 100%;
+    }
+
+    .resizeble-container {
+        padding-inline: 0;
+    }
+
+    .overlock-hero {
+        flex-direction: row;
+        border-radius: 0;
+        background-color: #f0f0f0;
+        min-height: 280px;
+    }
+
+    .overlock-hero .overlock-hero-content {
+        padding: 40px 15px 40px 20px;
+        width: 70%;
+        flex: none;
+    }
+
+    .overlock-hero .overlock-hero-title {
+        font-size: 32px;
+        margin-bottom: 14px;
+    }
+
+    .overlock-hero .overlock-hero-description {
+        font-size: 16px;
+        max-width: 100%;
+        line-height: 1.4;
+    }
+
+    .overlock-hero .overlock-hero-image-wrapper {
+        width: 30%;
+        flex: none;
+        overflow: hidden;
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .overlock-hero .overlock-hero-image {
+        height: 100%;
+        width: auto;
+        max-width: none;
+        object-fit: cover;
+        border-radius: 0;
+        padding: 0;
+        position: absolute;
+        right: 0;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 375px) {
+    .overlock-hero .overlock-hero-title {
+        font-size: 28px
+    }
+
+    .overlock-hero .overlock-hero-description {
+        font-size: 14px
+    }
+}
+
+/* === OVERLOCK PAGE STYLE END === */
